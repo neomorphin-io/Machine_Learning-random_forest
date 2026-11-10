@@ -1,0 +1,286 @@
+{
+  "options": {
+    "departments": [
+      "Business Administration",
+      "Civil Engineering",
+      "Computer Science",
+      "Data Analytics",
+      "Data Science",
+      "Economics",
+      "Graphic Design",
+      "Mathematics",
+      "Mechanical Engineering",
+      "Psychology",
+      "Software Engineering",
+      "Statistics"
+    ],
+    "universities": [
+      "All India Institute of Medical Sciences (AIIMS)",
+      "American University of Sharjah",
+      "Australian National University",
+      "COMSATS University Islamabad",
+      "Georgia Institute of Technology",
+      "Harvard University",
+      "Heidelberg University",
+      "Imperial College London",
+      "Indian Institute of Science (IISc)",
+      "Indian Institute of Technology (IIT) Bombay",
+      "Indian Institute of Technology (IIT) Delhi",
+      "Karlsruhe Institute of Technology",
+      "Khalifa University",
+      "King Abdulaziz University",
+      "King Fahd University of Petroleum and Minerals",
+      "King Saud University",
+      "Lahore University of Management Sciences (LUMS)",
+      "Ludwig Maximilian University of Munich",
+      "Massachusetts Institute of Technology (MIT)",
+      "McGill University",
+      "National University of Sciences and Technology (NUST)",
+      "RWTH Aachen University",
+      "Stanford University",
+      "Technical University of Munich",
+      "UNSW Sydney",
+      "United Arab Emirates University",
+      "Universiti Malaya (UM)",
+      "Universiti Penyelidikan",
+      "Universiti Teknologi Malaysia",
+      "University College London (UCL)",
+      "University of Alberta",
+      "University of British Columbia",
+      "University of California, Berkeley",
+      "University of Cambridge",
+      "University of Delhi",
+      "University of Edinburgh",
+      "University of Melbourne",
+      "University of Oxford",
+      "University of Queensland",
+      "University of Sydney",
+      "University of Toronto",
+      "University of Waterloo",
+      "University of engineering and Technology (UET) Lahore",
+      "University of the Punjab"
+    ],
+    "degree_levels": [
+      "BS",
+      "MS",
+      "Master",
+      "Mphil",
+      "PhD"
+    ],
+    "countries": [
+      "Australia",
+      "Canada",
+      "Germany",
+      "India",
+      "Malaysia",
+      "Pakistan",
+      "Saudi Arabia",
+      "United Arab Emirates",
+      "United Kingdom",
+      "United States"
+    ],
+    "cities": [
+      "Aachen",
+      "Abu Dhabi",
+      "Al Ain",
+      "Atlanta",
+      "Bangalore",
+      "Berkeley",
+      "Berlin",
+      "Boston",
+      "Brisbane",
+      "Cambridge",
+      "Canberra",
+      "Chennai",
+      "Dhahran",
+      "Dubai",
+      "Edinburgh",
+      "Edmonton",
+      "Faisalabad",
+      "Heidelberg",
+      "Islamabad",
+      "Jeddah",
+      "Johor Bahru",
+      "Karachi",
+      "Karlsruhe",
+      "Kolkata",
+      "Kuala Lumpur",
+      "Lahore",
+      "London",
+      "Manchester",
+      "Melbourne",
+      "Montreal",
+      "Mumbai",
+      "Munich",
+      "New Delhi",
+      "Oxford",
+      "Penang",
+      "Perth",
+      "Rawalpindi",
+      "Riyadh",
+      "Sharjah",
+      "Stanford",
+      "Sydney",
+      "Toronto",
+      "Vancouver",
+      "Waterloo"
+    ],
+    "semesters": [
+      "1st",
+      "2nd",
+      "3rd",
+      "4th",
+      "5th",
+      "6th",
+      "7th",
+      "8th"
+    ],
+    "sections": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "classes": [
+      "All Clear",
+      "Dropped",
+      "Fail",
+      "Not Registered",
+      "Withdraw"
+    ]
+  },
+  "stats": {
+    "total_students": 10000,
+    "clear_rate": 65.45,
+    "status_counts": {
+      "All Clear": 6545,
+      "Not Registered": 874,
+      "Withdraw": 868,
+      "Fail": 866,
+      "Dropped": 847
+    },
+    "dept_counts": {
+      "Business Administration": {
+        "All Clear": 580,
+        "Dropped": 83,
+        "Fail": 65,
+        "Not Registered": 82,
+        "Withdraw": 67
+      },
+      "Civil Engineering": {
+        "All Clear": 557,
+        "Dropped": 66,
+        "Fail": 73,
+        "Not Registered": 72,
+        "Withdraw": 70
+      },
+      "Computer Science": {
+        "All Clear": 535,
+        "Dropped": 79,
+        "Fail": 69,
+        "Not Registered": 62,
+        "Withdraw": 82
+      },
+      "Data Analytics": {
+        "All Clear": 536,
+        "Dropped": 75,
+        "Fail": 69,
+        "Not Registered": 67,
+        "Withdraw": 79
+      },
+      "Data Science": {
+        "All Clear": 544,
+        "Dropped": 61,
+        "Fail": 78,
+        "Not Registered": 65,
+        "Withdraw": 70
+      },
+      "Economics": {
+        "All Clear": 571,
+        "Dropped": 84,
+        "Fail": 71,
+        "Not Registered": 84,
+        "Withdraw": 63
+      },
+      "Graphic Design": {
+        "All Clear": 552,
+        "Dropped": 76,
+        "Fail": 63,
+        "Not Registered": 79,
+        "Withdraw": 55
+      },
+      "Mathematics": {
+        "All Clear": 511,
+        "Dropped": 64,
+        "Fail": 77,
+        "Not Registered": 70,
+        "Withdraw": 80
+      },
+      "Mechanical Engineering": {
+        "All Clear": 534,
+        "Dropped": 62,
+        "Fail": 79,
+        "Not Registered": 64,
+        "Withdraw": 80
+      },
+      "Psychology": {
+        "All Clear": 535,
+        "Dropped": 60,
+        "Fail": 78,
+        "Not Registered": 80,
+        "Withdraw": 78
+      },
+      "Software Engineering": {
+        "All Clear": 552,
+        "Dropped": 72,
+        "Fail": 65,
+        "Not Registered": 95,
+        "Withdraw": 70
+      },
+      "Statistics": {
+        "All Clear": 538,
+        "Dropped": 65,
+        "Fail": 79,
+        "Not Registered": 54,
+        "Withdraw": 74
+      }
+    },
+    "pending_courses_dist": {
+      "0": {
+        "All Clear": 6545,
+        "Dropped": 0,
+        "Fail": 0,
+        "Not Registered": 0,
+        "Withdraw": 0
+      },
+      "1": {
+        "All Clear": 0,
+        "Dropped": 507,
+        "Fail": 515,
+        "Not Registered": 541,
+        "Withdraw": 534
+      },
+      "2": {
+        "All Clear": 0,
+        "Dropped": 217,
+        "Fail": 215,
+        "Not Registered": 203,
+        "Withdraw": 217
+      },
+      "3": {
+        "All Clear": 0,
+        "Dropped": 82,
+        "Fail": 102,
+        "Not Registered": 89,
+        "Withdraw": 74
+      },
+      "4": {
+        "All Clear": 0,
+        "Dropped": 41,
+        "Fail": 34,
+        "Not Registered": 41,
+        "Withdraw": 43
+      }
+    }
+  }
+}
