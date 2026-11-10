@@ -1,7 +1,7 @@
 @echo off
-title EduClear AI Web Portal
+title ML-RFWeb Portal
 echo ==========================================================
-echo   Menjalankan EduClear AI (React + Tailwind + FastAPI)
+echo   Menjalankan ML-RF(React + Tailwind + FastAPI)
 echo ==========================================================
 echo.
 

@@ -1,5 +1,5 @@
 @echo off
-title EduClear AI React Dev Server
+title ML-RFReact Dev Server
 echo ==========================================================
 echo   Menjalankan React + Tailwind Dev Server (Vite)
 echo ==========================================================

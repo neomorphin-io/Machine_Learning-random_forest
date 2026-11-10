@@ -5,7 +5,7 @@ import time
 
 def main():
     print("=" * 60)
-    print("  EduClear AI Portal (FastAPI Backend + React Frontend)")
+    print("  ML-RFPortal (FastAPI Backend + React Frontend)")
     print("=" * 60)
     print("\nMembuka browser ke: http://127.0.0.1:8000 ...\n")
     

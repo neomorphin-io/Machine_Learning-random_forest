@@ -1,4 +1,4 @@
-# EduClear AI - University Academic Clearance Portal
+# ML-RF- University Academic Clearance Portal
 
 Portal evaluasi kelayakan yudisium (*Academic Clearance*) serta sistem deteksi dini risiko akademik (*Early Warning System*) berbasis **Machine Learning (Random Forest Classifier)**.
 

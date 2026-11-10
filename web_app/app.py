@@ -2,14 +2,14 @@ import os
 import json
 import joblib
 import pandas as pd
-from typing import List, Dict, Any, Optional
-from fastapi import FastAPI, HTTPException, Query
+from typing import List, Dict, Any
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-app = FastAPI(title="EduClear AI - University Academic Clearance Portal")
+app = FastAPI(title="ML-RF- University Academic Clearance Portal")
 
 app.add_middleware(
     CORSMiddleware,
@@ -23,7 +23,6 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(BASE_DIR)
 MODEL_PATH = os.path.join(BASE_DIR, "model_pipeline.joblib")
 META_PATH = os.path.join(BASE_DIR, "meta.json")
-CSV_PATH = os.path.join(PROJECT_ROOT, "University Academic Clearances & Pending Courses", "global_student_academic_status.csv")
 
 REACT_DIST_DIR = os.path.join(PROJECT_ROOT, "frontend", "dist")
 REACT_INDEX_PATH = os.path.join(REACT_DIST_DIR, "index.html")
@@ -33,7 +32,6 @@ if os.path.exists(REACT_DIST_DIR) and os.path.exists(os.path.join(REACT_DIST_DIR
 
 pipeline = None
 metadata = {}
-df_students = None
 
 if os.path.exists(MODEL_PATH):
     pipeline = joblib.load(MODEL_PATH)
@@ -41,13 +39,6 @@ if os.path.exists(MODEL_PATH):
 if os.path.exists(META_PATH):
     with open(META_PATH, "r", encoding="utf-8") as f:
         metadata = json.load(f)
-
-if os.path.exists(CSV_PATH):
-    try:
-        df_students = pd.read_csv(CSV_PATH)
-        df_students['Pending Courses Name'] = df_students['Pending Courses Name'].fillna('-')
-    except Exception as e:
-        print(f"Error loading students CSV: {e}")
 
 class StudentInput(BaseModel):
     Department: str
@@ -115,44 +106,11 @@ def generate_insights(prediction: str, pending_count: int, probas: Dict[str, flo
 async def serve_home():
     if os.path.exists(REACT_INDEX_PATH):
         return FileResponse(REACT_INDEX_PATH)
-    return HTMLResponse("<h1>EduClear AI Backend Ready. Please build frontend.</h1>")
+    return HTMLResponse("<h1>ML-RFBackend Ready. Please build frontend.</h1>")
 
 @app.get("/api/meta")
 async def get_meta():
     return metadata
-
-@app.get("/api/students")
-async def get_students(
-    search: str = Query("", description="Search term in student name, reg no, or university"),
-    department: str = Query("", description="Department filter"),
-    pending_type: str = Query("", description="Pending type filter"),
-    limit: int = Query(15, ge=1, le=100),
-    offset: int = Query(0, ge=0)
-):
-    if df_students is None:
-        return {"total": 0, "offset": offset, "limit": limit, "students": []}
-    
-    sub = df_students
-    if search:
-        s = search.strip().lower()
-        sub = sub[
-            sub['Student Name'].astype(str).str.lower().str.contains(s) |
-            sub['Registration No.'].astype(str).str.lower().str.contains(s) |
-            sub['University'].astype(str).str.lower().str.contains(s)
-        ]
-    if department and department != "All":
-        sub = sub[sub['Department'] == department]
-    if pending_type and pending_type != "All":
-        sub = sub[sub['Pending Type'] == pending_type]
-        
-    total = len(sub)
-    records = sub.iloc[offset:offset+limit].to_dict(orient="records")
-    return {
-        "total": total,
-        "offset": offset,
-        "limit": limit,
-        "students": records
-    }
 
 @app.post("/api/predict")
 async def predict_clearance(data: StudentInput):
@@ -228,6 +186,8 @@ async def predict_batch(records: List[StudentInput]):
 
 @app.get("/{file_path:path}")
 async def serve_static(file_path: str):
+    if file_path == "api" or file_path.startswith("api/"):
+        raise HTTPException(status_code=404, detail="Endpoint not found")
     full_path = os.path.join(REACT_DIST_DIR, file_path)
     if os.path.isfile(full_path):
         return FileResponse(full_path)
