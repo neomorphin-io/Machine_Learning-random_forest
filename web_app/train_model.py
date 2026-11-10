@@ -34,12 +34,23 @@ def train_and_save():
     pipeline.fit(X, y)
     joblib.dump(pipeline, 'web_app/model_pipeline.joblib', compress=3)
 
+    country_cities = {
+        k: sorted(v['City'].dropna().unique().tolist())
+        for k, v in sorted(df.groupby('Country'))
+    }
+    university_country = {
+        k: v['Country'].dropna().mode().iloc[0]
+        for k, v in sorted(df.groupby('University'))
+    }
+
     options = {
         'departments': sorted(df['Department'].dropna().unique().tolist()),
         'universities': sorted(df['University'].dropna().unique().tolist()),
         'degree_levels': ['BS', 'MS', 'Master', 'Mphil', 'PhD'],
         'countries': sorted(df['Country'].dropna().unique().tolist()),
         'cities': sorted(df['City'].dropna().unique().tolist()),
+        'country_cities': country_cities,
+        'university_country': university_country,
         'semesters': ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'],
         'sections': ['A', 'B', 'C', 'D'],
         'classes': pipeline.classes_.tolist()

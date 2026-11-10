@@ -1,16 +1,27 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import { UserCheck, Cpu } from 'lucide-react'
 import { useAcademic } from '../../../context/useAcademic'
+import { getCitiesForCountry, syncFormSelection } from '../../../utils/locationSync'
 
 export default function StudentProfileForm() {
   const { options, form, setForm, predictionLoading, runPrediction } = useAcademic()
 
+  const cityOptions = useMemo(() => {
+    const mappedCities = getCitiesForCountry(form.Country, options)
+    if (form.City && !mappedCities.includes(form.City)) {
+      return [form.City, ...mappedCities]
+    }
+    return mappedCities
+  }, [form.Country, form.City, options])
+
   const handleChange = (e) => {
     const { name, value } = e.target
-    setForm((prev) => ({
-      ...prev,
-      [name]: name === 'No_of_Pending_Courses' ? parseInt(value, 10) : value
-    }))
+    setForm((prev) => {
+      if (name === 'No_of_Pending_Courses') {
+        return { ...prev, No_of_Pending_Courses: parseInt(value, 10) }
+      }
+      return syncFormSelection(prev, name, value, options)
+    })
   }
 
   const handleSubmit = (e) => {
@@ -140,7 +151,7 @@ export default function StudentProfileForm() {
                   onChange={handleChange}
                   className="w-full liquid-field rounded-xl px-4 py-3 text-xs sm:text-sm"
                 >
-                  {options.cities.map((ct) => (
+                  {cityOptions.map((ct) => (
                     <option key={ct} value={ct}>
                       {ct}
                     </option>

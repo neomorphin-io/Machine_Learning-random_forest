@@ -1,6 +1,7 @@
 import React from 'react'
 import { SlidersHorizontal, Check, X, AlertTriangle, Shuffle } from 'lucide-react'
 import { useAcademic } from '../../../context/useAcademic'
+import { createRandomSyncedLocation } from '../../../utils/locationSync'
 
 export default function QuickPresetsBar() {
   const { options, form, setForm, runPrediction } = useAcademic()
@@ -25,12 +26,11 @@ export default function QuickPresetsBar() {
 
   const handleRandomPreset = () => {
     const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
+    const syncedLocation = createRandomSyncedLocation(options)
     const next = {
       Department: pick(options.departments),
-      University: pick(options.universities),
+      ...syncedLocation,
       Degree_Level: pick(options.degree_levels),
-      Country: pick(options.countries),
-      City: pick(options.cities),
       Semester: pick(options.semesters),
       Section: pick(options.sections),
       No_of_Pending_Courses: Math.floor(Math.random() * 4)

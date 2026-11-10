@@ -26,8 +26,11 @@ export const calculateLocalPrediction = (payload) => {
   }
 
   const deptLen = (payload.Department || '').length
+  const univLen = (payload.University || '').length
+  const countryLen = (payload.Country || '').length
+  const cityLen = (payload.City || '').length
   const semLen = (payload.Semester || '').length
-  const seed = deptLen * 3 + semLen * 5 + pending * 7
+  const seed = deptLen * 3 + univLen + countryLen * 2 + cityLen * 3 + semLen * 5 + pending * 7
   const outcomes = ['Fail', 'Dropped', 'Withdraw', 'Not Registered']
   const primaryIdx = seed % outcomes.length
   const primaryOutcome = outcomes[primaryIdx]

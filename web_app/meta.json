@@ -147,7 +147,120 @@
       "Fail",
       "Not Registered",
       "Withdraw"
-    ]
+    ],
+    "country_cities": {
+      "Australia": [
+        "Brisbane",
+        "Canberra",
+        "Melbourne",
+        "Perth",
+        "Sydney"
+      ],
+      "Canada": [
+        "Edmonton",
+        "Montreal",
+        "Toronto",
+        "Vancouver",
+        "Waterloo"
+      ],
+      "Germany": [
+        "Aachen",
+        "Berlin",
+        "Heidelberg",
+        "Karlsruhe",
+        "Munich"
+      ],
+      "India": [
+        "Bangalore",
+        "Chennai",
+        "Kolkata",
+        "Mumbai",
+        "New Delhi"
+      ],
+      "Malaysia": [
+        "Johor Bahru",
+        "Kuala Lumpur",
+        "Penang"
+      ],
+      "Pakistan": [
+        "Faisalabad",
+        "Islamabad",
+        "Karachi",
+        "Lahore",
+        "Rawalpindi"
+      ],
+      "Saudi Arabia": [
+        "Dhahran",
+        "Jeddah",
+        "Riyadh"
+      ],
+      "United Arab Emirates": [
+        "Abu Dhabi",
+        "Al Ain",
+        "Dubai",
+        "Sharjah"
+      ],
+      "United Kingdom": [
+        "Cambridge",
+        "Edinburgh",
+        "London",
+        "Manchester",
+        "Oxford"
+      ],
+      "United States": [
+        "Atlanta",
+        "Berkeley",
+        "Boston",
+        "Cambridge",
+        "Stanford"
+      ]
+    },
+    "university_country": {
+      "All India Institute of Medical Sciences (AIIMS)": "India",
+      "American University of Sharjah": "United Arab Emirates",
+      "Australian National University": "Australia",
+      "COMSATS University Islamabad": "Pakistan",
+      "Georgia Institute of Technology": "United States",
+      "Harvard University": "United States",
+      "Heidelberg University": "Germany",
+      "Imperial College London": "United Kingdom",
+      "Indian Institute of Science (IISc)": "India",
+      "Indian Institute of Technology (IIT) Bombay": "India",
+      "Indian Institute of Technology (IIT) Delhi": "India",
+      "Karlsruhe Institute of Technology": "Germany",
+      "Khalifa University": "United Arab Emirates",
+      "King Abdulaziz University": "Saudi Arabia",
+      "King Fahd University of Petroleum and Minerals": "Saudi Arabia",
+      "King Saud University": "Saudi Arabia",
+      "Lahore University of Management Sciences (LUMS)": "Pakistan",
+      "Ludwig Maximilian University of Munich": "Germany",
+      "Massachusetts Institute of Technology (MIT)": "United States",
+      "McGill University": "Canada",
+      "National University of Sciences and Technology (NUST)": "Pakistan",
+      "RWTH Aachen University": "Germany",
+      "Stanford University": "United States",
+      "Technical University of Munich": "Germany",
+      "UNSW Sydney": "Australia",
+      "United Arab Emirates University": "United Arab Emirates",
+      "Universiti Malaya (UM)": "Malaysia",
+      "Universiti Penyelidikan": "Malaysia",
+      "Universiti Teknologi Malaysia": "Malaysia",
+      "University College London (UCL)": "United Kingdom",
+      "University of Alberta": "Canada",
+      "University of British Columbia": "Canada",
+      "University of California, Berkeley": "United States",
+      "University of Cambridge": "United Kingdom",
+      "University of Delhi": "India",
+      "University of Edinburgh": "United Kingdom",
+      "University of Melbourne": "Australia",
+      "University of Oxford": "United Kingdom",
+      "University of Queensland": "Australia",
+      "University of Sydney": "Australia",
+      "University of Toronto": "Canada",
+      "University of Waterloo": "Canada",
+      "University of engineering and Technology (UET) Lahore": "Pakistan",
+      "University of the Punjab": "Pakistan"
+    }
   },
   "stats": {
     "total_students": 10000,

@@ -9,6 +9,7 @@ import {
 } from '../constants/academicDefaults'
 import { fetchMeta, predictSingleApi, predictBatchApi } from '../services/api'
 import { calculateLocalPrediction } from '../services/localMlFallback'
+import { createRandomSyncedLocation, syncProfileRecord } from '../utils/locationSync'
 
 export function AcademicProvider({ children }) {
   const [meta, setMeta] = useState(null)
@@ -71,20 +72,11 @@ export function AcademicProvider({ children }) {
 
   const selectStudentForAnalysis = useCallback(
     (student) => {
-      const nextForm = {
-        Department: student.Department || student.department || 'Computer Science',
-        University: student.University || student.university || 'Stanford University',
-        Degree_Level: student['Degree Level'] || student.degree || 'BS',
-        Country: student.Country || 'United States',
-        City: student.City || 'Stanford',
-        Semester: student.Semester || student.semester || '4th',
-        Section: student.Section || 'A',
-        No_of_Pending_Courses: student['No. of Pending Courses'] ?? student.pending_count ?? 0
-      }
+      const nextForm = syncProfileRecord(student, options)
       setForm(nextForm)
       runPrediction(nextForm)
     },
-    [runPrediction]
+    [options, runPrediction]
   )
 
   const applyPresetStatus = useCallback(
@@ -130,10 +122,8 @@ export function AcademicProvider({ children }) {
         const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
         sampleRecords = Array.from({ length: 6 }).map((_, i) => ({
           Department: pick(options.departments),
-          University: pick(options.universities),
+          ...createRandomSyncedLocation(options),
           Degree_Level: pick(options.degree_levels),
-          Country: pick(options.countries),
-          City: pick(options.cities),
           Semester: pick(options.semesters),
           Section: pick(options.sections),
           No_of_Pending_Courses: i === 0 ? 0 : Math.floor(Math.random() * 4)
